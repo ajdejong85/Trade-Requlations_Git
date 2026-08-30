@@ -1,0 +1,42 @@
+[
+  {
+    "id": "cotton-tee-general",
+    "hts": "6109.10.0012",
+    "edition": "2026",
+    "jurisdiction": "US",
+    "entryDate": "2026-07-15",
+    "dutiableValue": 10000,
+    "expectedBookRate": 0.165,
+    "expectedDuty": 1650
+  },
+  {
+    "id": "plastics-ad-valorem",
+    "hts": "3926.90.9985",
+    "edition": "2026",
+    "jurisdiction": "US",
+    "entryDate": "2026-07-20",
+    "dutiableValue": 5000,
+    "expectedBookRate": 0.053,
+    "expectedDuty": 265
+  },
+  {
+    "id": "steel-article",
+    "hts": "7326908688",
+    "edition": "2026",
+    "jurisdiction": "US",
+    "entryDate": "2026-08-01",
+    "dutiableValue": 20000,
+    "expectedBookRate": 0.029,
+    "expectedDuty": 580
+  },
+  {
+    "id": "portable-adp-free",
+    "hts": "8471.30.0100",
+    "edition": "2026",
+    "jurisdiction": "US",
+    "entryDate": "2026-08-10",
+    "dutiableValue": 8000,
+    "expectedBookRate": 0,
+    "expectedDuty": 0
+  }
+]

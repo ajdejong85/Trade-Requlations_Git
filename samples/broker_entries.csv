@@ -1,0 +1,8 @@
+Entry No,Date,Importer,Port of Entry,HTSUS,Product Description,Part Number,Quantity,Unit,Invoice Value,Entered Value,Assists,Packing,Royalties,Related Party,Duty Paid,Duty Rate,SPI,CO,Broker,MID,ECCN,301,232,Site,Supplier,Valuation Method
+22612345671,2026-07-12,98-123456700,2704,6109100040,Cotton crew neck t-shirt,MIG-TEE-001,800,PCS,10000,10000,,,,N,1650,16.5,,CN,Pacific Customs Brokers,SHENZHCNMIG,EAR99,,,Los Angeles DC,Shenzhen Cotton Mills,
+22612345688,2026-07-18,98-123456700,2704,6204624020,Women's cotton trousers,MIG-PNT-220,400,PCS,8000,8000,,,,N,1100,13.75,,VN,Pacific Customs Brokers,SGNAPLVNMIG,,,Los Angeles DC,Saigon Apparel Co,
+22633445562,2026-07-25,98-123456700,1001,8544429090,Insulated connector cable,MIG-WIR-601,150,PCS,2500,2500,,,,N,0,0,S,MX,Atlantic Trade Services,PACPLTMXMIG,,,Newark Fulfillment,Monterrey Wire SA,
+22655667784,2026-08-08,98-123456700,2704,7326908688,Steel mounting bracket,MIG-STL-510,, ,9000,9000,,,,N,261,2.9,,CN,Pacific Customs Brokers,BJSTELCNMIG,,,Los Angeles DC,Beijing Steel Fab, 
+22677889906,2026-07-28,98-123456700,2704,3926909985,Plastic industrial article,MIG-PLT-330,300,PCS,4800,5000,100,100,0,N,0,0,S,MX,Pacific Customs Brokers,PACPLTMXMIG,,,Los Angeles DC,Pacific Plastics MX,
+22688990017,2026-08-15,98-123456700,1001,6403999065,Leather casual footwear,MIG-SHOE-102,200,PR,7000,7000,,,,Y,700,10,,ID,Atlantic Trade Services,JKTSHOIDMIG,,,Newark Fulfillment,Jakarta Leather Co,
+22699001128,2026-08-18,98-123456700,2704,9999999999,Unclassified wooden article,,80,PCS,3200,3200,,,,N,0,0,,,Pacific Customs Brokers,,,,Los Angeles DC,Unknown Mill,

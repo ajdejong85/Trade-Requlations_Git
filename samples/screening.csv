@@ -1,0 +1,14 @@
+party,role,list_name,result,screened_at
+Meridian Industrial Goods,IOR,OFAC SDN,clear,2026-06-15
+Meridian Industrial Goods Inc,IOR,Entity List,clear,2026-07-10
+98-123456700,IOR,OFAC SDN,clear,2026-07-10
+98-123456700,IOR,OFAC SDN,clear,2026-08-01
+Shenzhen Cotton Mills,supplier,Entity List,hit,2026-07-01
+Pacific Plastics MX,supplier,OFAC SDN,clear,2026-07-20
+Saigon Apparel Co,supplier,OFAC SDN,clear,2026-07-01
+Taipei Electronics,supplier,Entity List,clear,2026-05-01
+Jakarta Leather Co,supplier,OFAC SDN,potential,2026-08-01
+Hanoi Device Works,supplier,OFAC SDN,clear,2026-08-01
+Beijing Steel Fab,supplier,Entity List,clear,2026-07-15
+Atlantic Trade Services,broker,OFAC SDN,clear,2026-06-20
+Pacific Customs Brokers,broker,OFAC SDN,clear,2026-06-20

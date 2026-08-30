@@ -1,0 +1,15 @@
+GLOBAL IMPORT COMPLIANCE POLICY
+Owner: Legal
+Effective: 2026-01-15
+
+1. The company must classify every SKU against the HTS edition in force before the first entry of that SKU and after any material engineering change.
+
+2. Operations shall retain original entry packets, invoices, and classification workpapers for five years from the date of entry.
+
+3. Legal must screen the importer of record and each supplier against restricted-party lists within 30 days before the entry date.
+
+4. Operations shall obtain a valid certificate of origin or supplier declaration before any free-trade preference (SPI) is claimed on an entry line.
+
+5. Finance must document the customs valuation method whenever the seller and buyer are related parties, including assists and royalties.
+
+6. Sites shall maintain a written local control plan that maps each of the above clauses to an operating control.
