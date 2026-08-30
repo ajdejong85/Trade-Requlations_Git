@@ -14,6 +14,8 @@ npm run dev
 
 Then open [http://localhost:3000](http://localhost:3000).
 
+Static HTML screenshot preview (no app interaction): [http://localhost:3000/preview/index.html](http://localhost:3000/preview/index.html).
+
 - `db:setup` writes a local SQLite URL, generates Prisma Client, resets the schema, and seeds demo data from `samples/`.
 - No login. Single-user. No required cloud APIs.
 - Optional live USITC HTS refresh is on the HTS page; if it fails, the bundled snapshot in `data/hts/us-hts-snapshot.json` is used.

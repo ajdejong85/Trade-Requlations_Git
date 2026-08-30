@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "20mb",
     },
   },
+  async redirects() {
+    return [{ source: "/preview", destination: "/preview/index.html", permanent: false }];
+  },
 };
 
 export default nextConfig;
