@@ -12,7 +12,9 @@ npm run db:setup
 npm run dev
 ```
 
-Then open [http://localhost:3000](http://localhost:3000).
+Then open [http://localhost:3000](http://localhost:3000). Home is the **program overview**: health, exceptions, duty, coverage, and radar from the database. Click any tile to open the records underneath.
+
+Static HTML screenshot preview (no app interaction): [http://localhost:3000/preview/index.html](http://localhost:3000/preview/index.html).
 
 Static HTML screenshot preview (no app interaction): [http://localhost:3000/preview/index.html](http://localhost:3000/preview/index.html).
 
@@ -39,7 +41,7 @@ npx tsc --noEmit
 8. Regulations in force and upcoming.
 9. Exception queue (owned, due-dated) for every automated fail.
 10. Audit trail and source-file retention (default entry date + 5 years).
-11. KPI dashboards for Legal, Operations, Board, Finance.
+11. Visual **program overview** (home) plus KPI dashboards for Legal, Operations, Board, Finance. Click any overview tile or KPI card to open the source queue or master.
 
 Missing source data produces an explicit **insufficient-data** state. Values are labeled **estimated vs taken-from-file** and **ACE vs broker**. Export fields (ECCN, license, AES ITN) live on the same Product / Document / Line objects; export filing screens are Phase 2.
 

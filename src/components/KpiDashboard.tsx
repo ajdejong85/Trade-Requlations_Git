@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import {
   Bar,
   BarChart,
@@ -13,6 +14,7 @@ import {
 } from "recharts";
 import { FormulaTip, Insufficient, Tag } from "@/components/Ui";
 import { money, num, pct } from "@/lib/format";
+import { HEALTH_COMPONENT_HREF, KPI_DRILLDOWN } from "@/lib/constants";
 
 export type KpiRow = {
   department: string;
@@ -34,6 +36,10 @@ const TABS = [
   { id: "finance", label: "Finance" },
 ] as const;
 
+function isTab(v: string | undefined): v is (typeof TABS)[number]["id"] {
+  return TABS.some((t) => t.id === v);
+}
+
 function display(row: KpiRow): string {
   if (row.insufficient || row.value == null) return "Insufficient data";
   if (row.unit === "USD") return money(row.value);
@@ -43,8 +49,9 @@ function display(row: KpiRow): string {
 }
 
 function Card({ row }: { row: KpiRow }) {
+  const href = KPI_DRILLDOWN[row.metricKey] ?? "/overview";
   return (
-    <div className="card">
+    <Link href={href} className="card click-tile">
       <div className="metric-label">
         {row.metricKey.replace(/_/g, " ")}
         <FormulaTip formula={row.formula} />
@@ -58,12 +65,13 @@ function Card({ row }: { row: KpiRow }) {
         {row.source}
         {row.numerator != null && row.denominator != null ? ` · ${row.numerator}/${row.denominator}` : ""}
       </div>
-    </div>
+      <span className="tile-go">Open source records →</span>
+    </Link>
   );
 }
 
-export function KpiDashboard({ rows }: { rows: KpiRow[] }) {
-  const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("legal");
+export function KpiDashboard({ rows, initialTab }: { rows: KpiRow[]; initialTab?: string }) {
+  const [tab, setTab] = useState<(typeof TABS)[number]["id"]>(isTab(initialTab) ? initialTab : "legal");
   const subset = rows.filter((r) => r.department === tab);
   const financeBreak = rows.find((r) => r.metricKey === "duty_by_hts_origin_month");
   const charts = useMemo(() => {
@@ -131,7 +139,7 @@ export function KpiDashboard({ rows }: { rows: KpiRow[] }) {
         ))}
       </div>
       {tab === "operations" && typeData.length > 0 ? (
-        <div className="card">
+        <Link href="/exceptions?status=open" className="card click-tile">
           <h3>Top open exception types</h3>
           <div style={{ height: 260 }}>
             <ResponsiveContainer>
@@ -144,7 +152,8 @@ export function KpiDashboard({ rows }: { rows: KpiRow[] }) {
               </BarChart>
             </ResponsiveContainer>
           </div>
-        </div>
+          <span className="tile-go">Open exception queue →</span>
+        </Link>
       ) : null}
       {tab === "board" && healthComps.length > 0 ? (
         <div className="card">
@@ -160,7 +169,11 @@ export function KpiDashboard({ rows }: { rows: KpiRow[] }) {
             <tbody>
               {healthComps.map((c) => (
                 <tr key={c.key}>
-                  <td>{c.key.replace(/_/g, " ")}</td>
+                  <td>
+                    <Link href={HEALTH_COMPONENT_HREF[c.key] ?? "/kpis?dept=board"}>
+                      {c.key.replace(/_/g, " ")}
+                    </Link>
+                  </td>
                   <td>{c.weight}%</td>
                   <td>
                     {c.insufficient || c.value == null ? (
@@ -177,7 +190,7 @@ export function KpiDashboard({ rows }: { rows: KpiRow[] }) {
       ) : null}
       {tab === "finance" && charts ? (
         <div className="grid-2">
-          <div className="card">
+          <Link href="/duty" className="card click-tile">
             <h3>Duty by month (file)</h3>
             <div style={{ height: 240 }}>
               <ResponsiveContainer>
@@ -191,8 +204,9 @@ export function KpiDashboard({ rows }: { rows: KpiRow[] }) {
                 </BarChart>
               </ResponsiveContainer>
             </div>
-          </div>
-          <div className="card">
+            <span className="tile-go">Duty engine →</span>
+          </Link>
+          <Link href="/duty" className="card click-tile">
             <h3>Duty by origin (file)</h3>
             <div style={{ height: 240 }}>
               <ResponsiveContainer>
@@ -205,8 +219,9 @@ export function KpiDashboard({ rows }: { rows: KpiRow[] }) {
                 </BarChart>
               </ResponsiveContainer>
             </div>
-          </div>
-          <div className="card" style={{ gridColumn: "1 / -1" }}>
+            <span className="tile-go">Duty engine →</span>
+          </Link>
+          <Link href="/duty" className="card click-tile" style={{ gridColumn: "1 / -1" }}>
             <h3>Duty by HTS (file)</h3>
             <div style={{ height: 260 }}>
               <ResponsiveContainer>
@@ -219,7 +234,8 @@ export function KpiDashboard({ rows }: { rows: KpiRow[] }) {
                 </BarChart>
               </ResponsiveContainer>
             </div>
-          </div>
+            <span className="tile-go">Duty engine →</span>
+          </Link>
         </div>
       ) : null}
     </div>

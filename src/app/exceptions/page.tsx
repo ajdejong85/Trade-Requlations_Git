@@ -3,21 +3,29 @@ import { prisma } from "@/lib/prisma";
 import { PageHeader, Tag } from "@/components/Ui";
 import { dt } from "@/lib/format";
 
+function matchesSeverity(severity: string, filter?: string) {
+  if (!filter) return true;
+  if (filter === "attention") return severity === "high" || severity === "critical";
+  return severity === filter;
+}
+
 export default async function ExceptionsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ type?: string; status?: string; sla?: string }>;
+  searchParams: Promise<{ type?: string; status?: string; sla?: string; severity?: string }>;
 }) {
-  const { type, status, sla } = await searchParams;
+  const { type, status, sla, severity } = await searchParams;
   const all = await prisma.exception.findMany({ orderBy: { openedAt: "desc" } });
   const now = new Date();
   const rows = all.filter((x) => {
     if (type && x.type !== type) return false;
     if (status && x.status !== status) return false;
+    if (!matchesSeverity(x.severity, severity)) return false;
     if (sla === "overdue") return x.status === "open" && Boolean(x.dueDate && x.dueDate < now);
     return true;
   });
   const types = [...new Set(all.map((x) => x.type))];
+  const filtered = Boolean(type || status || sla || severity);
   return (
     <>
       <PageHeader
@@ -37,6 +45,14 @@ export default async function ExceptionsPage({
           <option>closed</option>
           <option>waived</option>
         </select>
+        <select name="severity" defaultValue={severity ?? ""}>
+          <option value="">All severities</option>
+          <option value="attention">High + critical</option>
+          <option value="critical">critical</option>
+          <option value="high">high</option>
+          <option value="medium">medium</option>
+          <option value="low">low</option>
+        </select>
         <select name="sla" defaultValue={sla ?? ""}>
           <option value="">All SLA</option>
           <option value="overdue">Overdue only</option>
@@ -44,6 +60,15 @@ export default async function ExceptionsPage({
         <button className="btn" type="submit">
           Filter
         </button>
+        {filtered ? (
+          <Link href="/exceptions" className="btn btn-ghost">
+            Clear
+          </Link>
+        ) : (
+          <Link href="/overview" className="btn btn-ghost">
+            Overview
+          </Link>
+        )}
       </form>
       <div className="card">
         <table className="data">

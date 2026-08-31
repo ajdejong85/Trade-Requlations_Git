@@ -129,6 +129,7 @@ export const DISCLAIMER =
   "TradeComply is a program management tool. It is not legal advice and is not a substitute for a licensed customs broker.";
 
 export const NAV_ITEMS = [
+  { href: "/overview", label: "Overview" },
   { href: "/ingest", label: "Ingest" },
   { href: "/products", label: "Products" },
   { href: "/entries", label: "Entries" },
@@ -139,6 +140,42 @@ export const NAV_ITEMS = [
   { href: "/exceptions", label: "Exceptions" },
   { href: "/policies", label: "Policies & controls" },
   { href: "/regulations", label: "Regulations" },
-  { href: "/kpis", label: "KPIs" },
+  { href: "/kpis", label: "KPI board" },
   { href: "/audit", label: "Audit" },
 ] as const;
+
+/** Click-through from a KPI metric (or overview tile) to the records that produced it. */
+export const KPI_DRILLDOWN: Record<string, string> = {
+  alignment_score: "/policies",
+  open_policy_gaps: "/policies",
+  hts_exception_rate: "/exceptions?type=invalid_hts",
+  screening_hit_count: "/exceptions?type=screening_hit",
+  upcoming_regs_for_review: "/regulations",
+  document_completeness: "/ingest",
+  hts_fail_rate: "/hts",
+  ace_vs_broker_discrepancy_rate: "/entries",
+  exception_sla: "/exceptions?sla=overdue",
+  top_exception_types: "/exceptions?status=open",
+  program_health: "/kpis?dept=board",
+  residual_duty_exposure: "/duty",
+  material_upcoming_regs: "/regulations",
+  audit_readiness: "/audit",
+  incidents: "/exceptions?status=open",
+  duty_paid: "/duty",
+  duty_estimated: "/duty",
+  duty_exposure: "/duty",
+  duty_by_hts_origin_month: "/duty",
+  rate_mismatch_cash_impact: "/exceptions?type=rate_mismatch",
+  preference_savings: "/origin",
+  ace_vs_broker_duty_delta: "/entries",
+};
+
+export const HEALTH_COMPONENT_HREF: Record<string, string> = {
+  classification_quality: "/hts",
+  valuation_completeness: "/duty",
+  origin_fta_evidence: "/origin",
+  screening_coverage: "/screening",
+  policy_alignment: "/policies",
+  exception_hygiene: "/exceptions?status=open&sla=overdue",
+  recordkeeping: "/audit",
+};

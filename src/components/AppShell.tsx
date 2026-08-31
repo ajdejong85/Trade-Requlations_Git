@@ -15,7 +15,7 @@ export function AppShell({
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <Link href="/kpis" className="brand">
+        <Link href="/overview" className="brand">
           <span className="brand-mark" aria-hidden>
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
               <path d="M10.2 1.2 4.4 10.1h4.1L7.6 16.8l6.6-9.4H10.2L10.2 1.2Z" fill="white" />
