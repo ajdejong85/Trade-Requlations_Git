@@ -140,7 +140,7 @@ export function KpiDashboard({ rows }: { rows: KpiRow[] }) {
                 <XAxis dataKey="name" tick={{ fontSize: 11 }} interval={0} angle={-20} textAnchor="end" height={70} />
                 <YAxis />
                 <Tooltip />
-                <Bar dataKey="value" fill="#16324f" />
+                <Bar dataKey="value" fill="#e30613" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -187,7 +187,7 @@ export function KpiDashboard({ rows }: { rows: KpiRow[] }) {
                   <YAxis />
                   <Tooltip />
                   <Legend />
-                  <Bar dataKey="value" name="Duty paid" fill="#1f4a73" />
+                  <Bar dataKey="value" name="Duty paid" fill="#e30613" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -201,7 +201,7 @@ export function KpiDashboard({ rows }: { rows: KpiRow[] }) {
                   <XAxis dataKey="name" />
                   <YAxis />
                   <Tooltip />
-                  <Bar dataKey="value" fill="#0f766e" />
+                  <Bar dataKey="value" fill="#161616" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -215,7 +215,7 @@ export function KpiDashboard({ rows }: { rows: KpiRow[] }) {
                   <XAxis dataKey="name" tick={{ fontSize: 11 }} />
                   <YAxis />
                   <Tooltip />
-                  <Bar dataKey="value" fill="#b45309" />
+                  <Bar dataKey="value" fill="#b1040e" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

@@ -16,7 +16,11 @@ export function AppShell({
     <div className="app-shell">
       <aside className="sidebar">
         <Link href="/kpis" className="brand">
-          <span className="brand-mark">TC</span>
+          <span className="brand-mark" aria-hidden>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M10.2 1.2 4.4 10.1h4.1L7.6 16.8l6.6-9.4H10.2L10.2 1.2Z" fill="white" />
+            </svg>
+          </span>
           <span>
             <strong>TradeComply</strong>
             <em>Program hub</em>
@@ -38,6 +42,8 @@ export function AppShell({
         <p className="sidebar-note">Single-user local program OS. No live filing.</p>
       </aside>
       <div className="main">
+        <div className="orb orb-a" aria-hidden />
+        <div className="orb orb-b" aria-hidden />
         <div className="main-body">{children}</div>
         <footer className="app-footer">{DISCLAIMER}</footer>
       </div>
