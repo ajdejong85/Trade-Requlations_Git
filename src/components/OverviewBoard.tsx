@@ -46,7 +46,7 @@ function HealthRing({ score, insufficient }: { score: number | null; insufficien
       <div className="health-ring-score">
         {ready ? (
           <>
-            <strong>{score.toFixed(0)}</strong>
+            <strong>{score.toFixed(1)}</strong>
             <span>Program health</span>
           </>
         ) : (

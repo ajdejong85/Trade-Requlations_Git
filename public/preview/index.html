@@ -93,6 +93,7 @@
       <span><strong>TradeComply</strong><em>Program hub · HTML preview</em></span>
     </a>
     <nav>
+      <a href="#overview">Overview</a>
       <a href="#walkthrough">Walkthrough</a>
       <a href="#kpis">KPIs</a>
       <a href="#ops">Operating system</a>
@@ -102,15 +103,18 @@
   <main id="top">
     <h1>Visual preview</h1>
     <p class="lede">
-      Static HTML gallery of the seeded local app. The live program is at
-      <a href="http://localhost:3000">http://localhost:3000</a>
-      after <code>npm run db:setup &amp;&amp; npm run dev</code>.
+      Static HTML gallery of the seeded local app. Home is a visual
+      <a href="http://localhost:3000/overview">program overview</a>
+      — health, exceptions, duty, and radar from the database. Click any tile to open the records.
+      After <code>npm run db:setup &amp;&amp; npm run dev</code> the live app is
+      <a href="http://localhost:3000">http://localhost:3000</a>.
       This page is not the application — it is a stakeholder preview of the screens.
     </p>
 
     <div class="card">
       <h2>Jump</h2>
       <div class="toc">
+        <a href="#overview">Program overview</a>
         <a href="#walkthrough">Video walkthrough</a>
         <a href="#legal">KPI · Legal</a>
         <a href="#operations">KPI · Operations</a>
@@ -129,6 +133,15 @@
         <a href="#audit">Audit</a>
       </div>
     </div>
+
+    <section class="card" id="overview">
+      <h2>Program overview</h2>
+      <p class="muted">
+        High-level pulse from retained records. Click health, exception chips, duty, origin, screening, policy, or radar
+        to open the source queue or master. Missing denominators stay insufficient — never a fake 0% or 100%.
+      </p>
+      <div class="shot"><img alt="Program overview" src="./shots/00-overview.png" /></div>
+    </section>
 
     <section class="card" id="walkthrough">
       <h2>Walkthrough</h2>
