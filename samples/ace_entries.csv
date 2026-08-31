@@ -1,0 +1,7 @@
+entry_number,entry_date,ior,port,mode,hts,description,sku,qty,uom,entered_value,invoice_value,assists,packing,royalties,related_party,first_sale,duty_amount,duty_rate,spi,country_of_origin,mpf,hmf,ad,cvd,301,232,site,supplier,broker
+22612345671,2026-07-12,98-123456700,2704,vessel,6109100012,Cotton crew neck t-shirt,MIG-TEE-001,800,PCS,10000,10000,,, ,N,N,1650,16.5,,CN,32.71,12.5,,,,N,Los Angeles DC,Shenzhen Cotton Mills,Pacific Customs Brokers
+22612345688,2026-07-18,98-123456700,2704,vessel,6204624020,Women's cotton trousers,MIG-PNT-220,400,PCS,8000,8000,,, ,N,N,1328,16.6,,VN,26.17,10,,,,N,Los Angeles DC,Saigon Apparel Co,Pacific Customs Brokers
+22622334451,2026-07-22,98-123456700,1001,air,8471300100,Portable ADP machine,MIG-ELC-810,50,PCS,40000,38000,1500,200,400,Y,N,0,0,,TW,131.75,50.5,,,,N,Newark Fulfillment,Taipei Electronics,Atlantic Trade Services
+22644556673,2026-08-02,98-123456700,2704,vessel,9503000073,Plastic toy figure,MIG-TOY-410,2000,PCS,6000,6000,,, ,N,N,0,0,,,19.64,7.5,,,,N,Los Angeles DC,Shenzhen Cotton Mills,Pacific Customs Brokers
+22666778895,2026-08-20,98-123456700,1001,air,8517130000,Smartphone,MIG-PHN-900,120,PCS,54000,54000,,, ,N,N,0,0,,VN,177.69,67.5,,,,N,Newark Fulfillment,Hanoi Device Works,Atlantic Trade Services
+22677889906,2026-07-28,98-123456700,2704,truck,3926909985,Plastic industrial article,MIG-PLT-330,300,PCS,5000,4800,100,100,0,N,N,0,0,S,MX,16.37,6.25,,,,N,Los Angeles DC,Pacific Plastics MX,Pacific Customs Brokers

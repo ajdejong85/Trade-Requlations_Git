@@ -1,0 +1,13 @@
+sku,description,jurisdiction,hts,edition,effective_date,origin_country,eccn,preference_programs,valuation_notes,last_reviewed_by
+MIG-TEE-001,Cotton crew neck t-shirt,US,6109100012,2026,2026-01-01,CN,,,Standard transaction value,Classifier A
+MIG-PNT-220,Women's cotton trousers,US,6204624020,2026,2026-01-01,VN,,,Standard transaction value,Classifier A
+MIG-TOY-410,Plastic toy figure,US,9503000073,2026,2026-01-01,CN,EAR99,,Standard transaction value,Classifier B
+MIG-ELC-810,Portable ADP machine,US,8471300100,2026,2026-01-01,TW,5A992,,Standard transaction value,Classifier B
+MIG-PHN-900,Smartphone,US,8517130000,2026,2026-01-01,VN,5A991,,Standard transaction value,Classifier B
+MIG-PLT-330,Plastic industrial article,US,3926909985,2026,2026-01-01,MX,,S,First sale not used; assists if tooling provided,Classifier A
+MIG-STL-510,Steel mounting bracket,US,7326908688,2026,2026-01-01,CN,,,Watch Section 232 steel,Classifier C
+MIG-SHOE-102,Leather casual footwear,US,6403999065,2026,2026-01-01,ID,,,Standard transaction value,Classifier A
+MIG-BAG-044,Cotton textile handbag,US,4202221500,2026,2026-01-01,IN,,,Standard transaction value,Classifier A
+MIG-WIR-601,Insulated connector cable,US,8544429090,2026,2026-01-01,MX,,S,Related party possible,Classifier C
+MIG-LMP-155,LED replacement lamp,US,8539520051,2026,2026-01-01,CN,EAR99,,Standard transaction value,Classifier B
+MIG-FUR-780,Wooden side table,US,9403608081,2026,2026-01-01,VN,,,Standard transaction value,Classifier C

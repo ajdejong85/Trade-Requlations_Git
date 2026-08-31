@@ -1,0 +1,18 @@
+LOS ANGELES DC LOCAL CONTROL PLAN
+Country: US
+Owner: Operations
+Effective: 2026-02-01
+
+HTS classification SOP
+Classification reviews SKU master HTS against the 2026 edition before first entry. Engineering changes reopen the SKU. This control implements the classify-every-SKU requirement.
+
+Record retention procedure
+Entry packets, invoices, and workpapers are stored in the program hub with a five-year retention clock from entry date.
+
+Related-party valuation note
+When a purchase order is marked related, Finance attaches a method note. Assists are mentioned but royalties are not systematically captured.
+
+# Deliberate gaps (do not remove):
+# No restricted-party screening control is described.
+# No certificate of origin / SPI evidence control is described.
+# No requirement that every site maintain a mapped local plan.

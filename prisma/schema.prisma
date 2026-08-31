@@ -1,0 +1,371 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Company {
+  id           String        @id @default(cuid())
+  name         String
+  legalName    String
+  iorNumber    String?
+  jurisdiction String        @default("US")
+  createdAt    DateTime      @default(now())
+  sites        Site[]
+  entries      Entry[]
+  policies     Policy[]
+  controlPlans ControlPlan[]
+}
+
+model Site {
+  id           String        @id @default(cuid())
+  companyId    String
+  company      Company       @relation(fields: [companyId], references: [id])
+  name         String
+  country      String
+  city         String?
+  entries      Entry[]
+  controlPlans ControlPlan[]
+}
+
+model Broker {
+  id        String      @id @default(cuid())
+  name      String
+  filerCode String?
+  country   String      @default("US")
+  entries   Entry[]
+  documents Document[]
+  columnMaps ColumnMap[]
+}
+
+model Product {
+  id                  String    @id @default(cuid())
+  sku                 String    @unique
+  description         String
+  jurisdiction        String    @default("US")
+  htsCode             String?
+  tariffEdition       String?
+  tariffEffectiveDate DateTime?
+  originCountry       String?
+  eccn                String?
+  preferencePrograms  String?
+  valuationNotes      String?
+  lastReviewedBy      String?
+  lastReviewedAt      DateTime?
+  supportingDocIds    String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  lines               Line[]
+}
+
+model Document {
+  id                     String             @id @default(cuid())
+  type                   String
+  source                 String
+  sourceUrl              String?
+  brokerId               String?
+  broker                 Broker?            @relation(fields: [brokerId], references: [id])
+  filename               String
+  mimeType               String?
+  storagePath            String
+  hash                   String
+  retainedUntil          DateTime?
+  parseWarnings          String?
+  extractedJson          String?
+  confidence             Float?
+  classificationOverride String?
+  columnMapping          String?
+  status                 String             @default("pending")
+  acceptedBy             String?
+  acceptedAt             DateTime?
+  createdAt              DateTime           @default(now())
+  entries                Entry[]
+  screeningResults       ScreeningResult[]
+}
+
+model ColumnMap {
+  id        String   @id @default(cuid())
+  brokerId  String?
+  broker    Broker?  @relation(fields: [brokerId], references: [id])
+  fileType  String
+  mapping   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([brokerId, fileType])
+}
+
+model Entry {
+  id                String    @id @default(cuid())
+  jurisdiction      String    @default("US")
+  companyId         String
+  company           Company   @relation(fields: [companyId], references: [id])
+  siteId            String?
+  site              Site?     @relation(fields: [siteId], references: [id])
+  brokerId          String?
+  broker            Broker?   @relation(fields: [brokerId], references: [id])
+  documentId        String?
+  document          Document? @relation(fields: [documentId], references: [id])
+  entryNumber       String
+  ior               String?
+  entryDate         DateTime
+  port              String?
+  mode              String?
+  originCountry     String?
+  exportCountry     String?
+  currency          String    @default("USD")
+  dutyPaid          Float?
+  mpf               Float?
+  hmf               Float?
+  source            String
+  liquidationStatus String    @default("unknown")
+  supplierName      String?
+  createdAt         DateTime  @default(now())
+  lines             Line[]
+  originChecks      OriginCheck[]
+
+  @@unique([entryNumber, source])
+}
+
+model Line {
+  id               String          @id @default(cuid())
+  entryId          String
+  entry            Entry           @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  productId        String?
+  product          Product?        @relation(fields: [productId], references: [id])
+  sku              String?
+  hts              String?
+  description      String?
+  qty              Float?
+  uom              String?
+  invoiceValue     Float?
+  enteredValue     Float?
+  assists          Float?
+  packing          Float?
+  royalties        Float?
+  relatedParty     String?
+  firstSale        String?
+  valuationMethod  String?
+  dutyRateUsed     Float?
+  dutyAmount       Float?
+  spi              String?
+  originCountry    String?
+  adFlag           Boolean         @default(false)
+  cvdFlag          Boolean         @default(false)
+  flag301          Boolean         @default(false)
+  flag232          Boolean         @default(false)
+  eccn             String?
+  dutiableValue    Float?
+  dutiableSource   String?
+  bookRate         Float?
+  estimatedDuty    Float?
+  dutyLabel        String?
+  valuationStatus  String?
+  valuationMissing String?
+  valuationWarnings String?
+  htsStatus        String?
+  htsNotes         String?
+  createdAt        DateTime        @default(now())
+  originChecks     OriginCheck[]
+  valuationChecks  ValuationCheck[]
+}
+
+model HtsRecord {
+  id             String    @id @default(cuid())
+  jurisdiction   String    @default("US")
+  code           String
+  edition        String
+  effectiveDate  DateTime
+  endDate        DateTime?
+  description    String
+  generalRate    String
+  specialRate    String?
+  otherRate      String?
+  chapterNotes   String?
+  status         String    @default("valid")
+  replacedBy     String?
+  lastVerifiedAt DateTime?
+
+  @@unique([jurisdiction, code, edition])
+}
+
+model ValuationCheck {
+  id                      String  @id @default(cuid())
+  lineId                  String
+  line                    Line    @relation(fields: [lineId], references: [id], onDelete: Cascade)
+  status                  String
+  missingElements         String
+  estimatedDutiableValue  Float?
+}
+
+model OriginCheck {
+  id                           String  @id @default(cuid())
+  lineId                       String?
+  line                         Line?   @relation(fields: [lineId], references: [id], onDelete: Cascade)
+  entryId                      String?
+  entry                        Entry?  @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  program                      String?
+  claimedSpi                   String?
+  origin                       String?
+  result                       String
+  supplierDeclarationPresent   Boolean @default(false)
+  cooPresent                   Boolean @default(false)
+  evidenceDocIds               String?
+}
+
+model ScreeningResult {
+  id         String    @id @default(cuid())
+  documentId String?
+  document   Document? @relation(fields: [documentId], references: [id])
+  party      String
+  role       String
+  listName   String
+  result     String
+  screenedAt DateTime
+  sourceFile String?
+}
+
+model Policy {
+  id            String    @id @default(cuid())
+  companyId     String
+  company       Company   @relation(fields: [companyId], references: [id])
+  title         String
+  owner         String
+  effectiveDate DateTime
+  documentId    String?
+  clauses       Clause[]
+}
+
+model Clause {
+  id              String           @id @default(cuid())
+  policyId        String
+  policy          Policy           @relation(fields: [policyId], references: [id], onDelete: Cascade)
+  number          String?
+  text            String
+  requiresControl Boolean          @default(true)
+  mappings        ControlMapping[]
+  gaps            Gap[]
+}
+
+model ControlPlan {
+  id            String    @id @default(cuid())
+  companyId     String
+  company       Company   @relation(fields: [companyId], references: [id])
+  siteId        String?
+  site          Site?     @relation(fields: [siteId], references: [id])
+  country       String
+  owner         String
+  title         String
+  effectiveDate DateTime
+  documentId    String?
+  controls      Control[]
+}
+
+model Control {
+  id       String           @id @default(cuid())
+  planId   String
+  plan     ControlPlan      @relation(fields: [planId], references: [id], onDelete: Cascade)
+  title    String
+  text     String
+  mappings ControlMapping[]
+}
+
+model ControlMapping {
+  id        String  @id @default(cuid())
+  clauseId  String
+  clause    Clause  @relation(fields: [clauseId], references: [id], onDelete: Cascade)
+  controlId String
+  control   Control @relation(fields: [controlId], references: [id], onDelete: Cascade)
+  alignment String
+}
+
+model Gap {
+  id            String    @id @default(cuid())
+  clauseId      String?
+  clause        Clause?   @relation(fields: [clauseId], references: [id])
+  controlPlanId String?
+  alignment     String
+  severity      String
+  owner         String?
+  dueDate       DateTime?
+  status        String    @default("open")
+  title         String
+  detail        String?
+}
+
+model Regulation {
+  id                 String    @id @default(cuid())
+  jurisdiction       String
+  citation           String
+  title              String
+  status             String
+  effectiveDate      DateTime?
+  sourceUrl          String?
+  relatedHtsChapters String?
+  relatedPrograms    String?
+  impactNotes        String?
+  impactRank         Int       @default(5)
+}
+
+model Exception {
+  id         String    @id @default(cuid())
+  type       String
+  severity   String
+  entityType String
+  entityId   String
+  owner      String?
+  openedAt   DateTime  @default(now())
+  dueDate    DateTime?
+  status     String    @default("open")
+  resolution String?
+  sourceRule String
+  incident   Boolean   @default(false)
+  companyId  String?
+}
+
+model AuditEvent {
+  id         String   @id @default(cuid())
+  timestamp  DateTime @default(now())
+  actor      String   @default("local user")
+  entityType String
+  entityId   String
+  field      String?
+  oldValue   String?
+  newValue   String?
+  reason     String?
+  documentId String?
+}
+
+model KpiSnapshot {
+  id           String   @id @default(cuid())
+  department   String
+  metricKey    String
+  value        Float?
+  insufficient Boolean  @default(false)
+  periodStart  DateTime
+  periodEnd    DateTime
+  unit         String?
+  numerator    Float?
+  denominator  Float?
+  source       String
+  trend        String?
+  formula      String
+  breakdown    String?
+}
+
+model Alias {
+  id        String @id @default(cuid())
+  canonical String
+  alias     String @unique
+}
+
+model Jurisdiction {
+  id        String @id
+  name      String
+  schemaReady Boolean @default(true)
+  dataSeeded  Boolean @default(false)
+  notes     String?
+}

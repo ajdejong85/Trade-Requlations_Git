@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TradeComply — visual preview</title>
+  <style>
+    :root {
+      --lf-red: #e30613;
+      --bg: #ececee;
+      --ink: #161616;
+      --muted: #5c5c5c;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; color: var(--ink); font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; font-size: 14px; line-height: 1.45; }
+    body {
+      background-image:
+        radial-gradient(1100px 620px at -8% -20%, rgba(227, 6, 19, 0.22), transparent 55%),
+        radial-gradient(900px 520px at 112% -8%, rgba(227, 6, 19, 0.12), transparent 48%),
+        linear-gradient(180deg, #f6f6f8 0%, #e8e8ec 100%);
+      background-attachment: fixed;
+    }
+    a { color: var(--lf-red); }
+    header.app {
+      background: linear-gradient(185deg, rgba(28, 28, 28, 0.82), rgba(18, 18, 18, 0.7));
+      backdrop-filter: blur(22px) saturate(1.4);
+      color: #e8eef5;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      box-shadow: inset 0 -3px 0 var(--lf-red);
+    }
+    .brand { display: flex; gap: 10px; align-items: center; color: inherit; text-decoration: none; }
+    .mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(160deg, #ff3b44, var(--lf-red) 55%, #b1040e);
+      color: white; display: grid; place-items: center; font-weight: 800; font-size: 12px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 8px 18px rgba(227,6,19,0.35);
+    }
+    .brand strong { display: block; font-size: 15px; }
+    .brand em { display: block; font-style: normal; font-size: 11px; color: rgba(255,255,255,0.62); }
+    header.app nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; }
+    header.app nav a { color: #d5deea; text-decoration: none; }
+    header.app nav a:hover { color: white; }
+    main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 64px; }
+    h1 { font-size: 28px; letter-spacing: -0.03em; margin: 0 0 8px; }
+    .lede { color: var(--muted); margin: 0 0 22px; max-width: 720px; }
+    .card {
+      background: linear-gradient(165deg, rgba(255,255,255,0.78), rgba(255,255,255,0.42));
+      backdrop-filter: blur(22px) saturate(1.4);
+      border: 1px solid rgba(255,255,255,0.72);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 10px 30px rgba(22,22,22,0.06);
+    }
+    .shot { border: 1px solid rgba(255,255,255,0.7); border-radius: 12px; overflow: hidden; background: rgba(255,255,255,0.4); margin-top: 10px; }
+    .shot img, .shot video { display: block; width: 100%; height: auto; }
+    h2 { font-size: 18px; margin: 0 0 6px; }
+    h3 { font-size: 14px; margin: 0; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .toc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .toc a {
+      display: block;
+      border: 1px solid rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.5);
+      padding: 8px 10px;
+      text-decoration: none;
+      border-radius: 12px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .toc a:hover { border-color: var(--lf-red); }
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.38);
+      backdrop-filter: blur(16px);
+      color: var(--muted);
+      font-size: 12px;
+      padding: 12px 20px;
+      text-align: center;
+    }
+    @media (max-width: 800px) { .toc { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="app">
+    <a class="brand" href="#top">
+      <span class="mark">TC</span>
+      <span><strong>TradeComply</strong><em>Program hub · HTML preview</em></span>
+    </a>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#walkthrough">Walkthrough</a>
+      <a href="#kpis">KPIs</a>
+      <a href="#ops">Operating system</a>
+      <a href="#masters">Masters &amp; evidence</a>
+    </nav>
+  </header>
+  <main id="top">
+    <h1>Visual preview</h1>
+    <p class="lede">
+      Static HTML gallery of the seeded local app. Home is a visual
+      <a href="http://localhost:3000/overview">program overview</a>
+      — health, exceptions, duty, and radar from the database. Click any tile to open the records.
+      After <code>npm run db:setup &amp;&amp; npm run dev</code> the live app is
+      <a href="http://localhost:3000">http://localhost:3000</a>.
+      This page is not the application — it is a stakeholder preview of the screens.
+    </p>
+
+    <div class="card">
+      <h2>Jump</h2>
+      <div class="toc">
+        <a href="#overview">Program overview</a>
+        <a href="#walkthrough">Video walkthrough</a>
+        <a href="#legal">KPI · Legal</a>
+        <a href="#operations">KPI · Operations</a>
+        <a href="#board">KPI · Board</a>
+        <a href="#finance">KPI · Finance</a>
+        <a href="#exceptions">Exception queue</a>
+        <a href="#entries">Entries</a>
+        <a href="#duty">Duty exposure</a>
+        <a href="#ingest">Ingest</a>
+        <a href="#products">Products</a>
+        <a href="#hts">HTS</a>
+        <a href="#origin">Origin &amp; FTA</a>
+        <a href="#screening">Screening</a>
+        <a href="#policies">Policies &amp; controls</a>
+        <a href="#regulations">Regulations</a>
+        <a href="#audit">Audit</a>
+      </div>
+    </div>
+
+    <section class="card" id="overview">
+      <h2>Program overview</h2>
+      <p class="muted">
+        High-level pulse from retained records. Click health, exception chips, duty, origin, screening, policy, or radar
+        to open the source queue or master. Missing denominators stay insufficient — never a fake 0% or 100%.
+      </p>
+      <div class="shot"><img alt="Program overview" src="./shots/00-overview.png" /></div>
+    </section>
+
+    <section class="card" id="walkthrough">
+      <h2>Walkthrough</h2>
+      <p class="muted">Full left-nav pass of the seeded program: KPIs, exceptions, entries, duty, ingest, masters, evidence, radar, audit.</p>
+      <div class="shot">
+        <video controls preload="metadata" src="./walkthrough.mp4"></video>
+      </div>
+    </section>
+
+    <section id="kpis">
+      <article class="card" id="legal">
+        <h2>KPI · Legal</h2>
+        <p class="muted">Alignment score, HTS exception rate, open policy gaps, screening hits, upcoming regs. Hover ƒ in the live app for formulas. Denominator 0 → insufficient data.</p>
+        <div class="shot"><img alt="Legal KPI dashboard" src="./shots/01-kpis-legal.png" /></div>
+      </article>
+      <article class="card" id="operations">
+        <h2>KPI · Operations</h2>
+        <p class="muted">Document completeness, HTS fail rate, ACE vs broker discrepancy, SLA, top open exception types.</p>
+        <div class="shot"><img alt="Operations KPI dashboard" src="./shots/02-kpis-operations.png" /></div>
+      </article>
+      <article class="card" id="board">
+        <h2>KPI · Board</h2>
+        <p class="muted">Program health (renormalized weights), residual duty exposure, material upcoming regs, audit readiness, incidents.</p>
+        <div class="shot"><img alt="Board KPI dashboard" src="./shots/03-kpis-board.png" /></div>
+      </article>
+      <article class="card" id="finance">
+        <h2>KPI · Finance</h2>
+        <p class="muted">Duty paid vs estimated vs exposure, rate-mismatch cash impact, preference savings, duty by month / origin / HTS.</p>
+        <div class="shot"><img alt="Finance KPI dashboard" src="./shots/04-kpis-finance.png" /></div>
+      </article>
+    </section>
+
+    <section id="ops">
+      <article class="card" id="exceptions">
+        <h2>Exception queue</h2>
+        <p class="muted">Owned, due-dated queue. Closing requires a reason. Badge count on the left nav.</p>
+        <div class="shot"><img alt="Exception queue" src="./shots/05-exceptions.png" /></div>
+        <div class="shot"><img alt="Exception detail" src="./shots/17-exception-detail.png" /></div>
+      </article>
+      <article class="card" id="entries">
+        <h2>Entries</h2>
+        <p class="muted">ACE and broker files share the same entry/line objects. Estimated vs file, ACE vs broker labels.</p>
+        <div class="shot"><img alt="Entries list" src="./shots/06-entries.png" /></div>
+      </article>
+      <article class="card" id="duty">
+        <h2>Duty exposure</h2>
+        <p class="muted">Dutiable value from valuation + book rate for the HTS edition in force. Breakdowns by HTS, origin, IOR, SKU.</p>
+        <div class="shot"><img alt="Duty exposure" src="./shots/07-duty.png" /></div>
+      </article>
+      <article class="card" id="ingest">
+        <h2>Ingest</h2>
+        <p class="muted">Upload or URL fetch. Low-confidence PDF/DOCX cannot post without accept. Source files retained 5 years.</p>
+        <div class="shot"><img alt="Ingest" src="./shots/09-ingest.png" /></div>
+        <div class="shot"><img alt="Ingest document detail" src="./shots/18-ingest-detail.png" /></div>
+      </article>
+    </section>
+
+    <section id="masters">
+      <article class="card" id="products">
+        <h2>Product master</h2>
+        <p class="muted">SKU is the system of record for HTS, origin, and ECCN. Line divergence opens an exception.</p>
+        <div class="shot"><img alt="Products" src="./shots/08-products.png" /></div>
+      </article>
+      <article class="card" id="hts">
+        <h2>HTS</h2>
+        <p class="muted">US snapshot seeded. EU/UK/CA exist as empty jurisdictions. Validation uses the edition in force on the entry date.</p>
+        <div class="shot"><img alt="HTS reference" src="./shots/10-hts.png" /></div>
+      </article>
+      <article class="card" id="origin">
+        <h2>Origin &amp; FTA</h2>
+        <p class="muted">Evidence-based qualified / not / unknown. Not a legal rules-of-origin engine.</p>
+        <div class="shot"><img alt="Origin and FTA" src="./shots/11-origin.png" /></div>
+      </article>
+      <article class="card" id="screening">
+        <h2>Screening</h2>
+        <p class="muted">Ingested results only. No live SDN / Entity List / OFAC calls. Coverage = IOR + supplier within 30 days before entry.</p>
+        <div class="shot"><img alt="Screening" src="./shots/12-screening.png" /></div>
+      </article>
+      <article class="card" id="policies">
+        <h2>Policies &amp; controls</h2>
+        <p class="muted">Must/shall clauses mapped to local controls. Unresolved gaps open exceptions.</p>
+        <div class="shot"><img alt="Policies and controls" src="./shots/13-policies.png" /></div>
+      </article>
+      <article class="card" id="regulations">
+        <h2>Regulatory radar</h2>
+        <p class="muted">US import regimes in force and upcoming. No fake TARIC/UKGT data.</p>
+        <div class="shot"><img alt="Regulations" src="./shots/14-regulations.png" /></div>
+      </article>
+      <article class="card" id="audit">
+        <h2>Audit</h2>
+        <p class="muted">Append-only trail. Product HTS changes and exception closures always write events.</p>
+        <div class="shot"><img alt="Audit trail" src="./shots/15-audit.png" /></div>
+      </article>
+    </section>
+  </main>
+  <footer>
+    TradeComply is a program management tool. It is not legal advice and is not a substitute for a licensed customs broker.
+  </footer>
+</body>
+</html>
